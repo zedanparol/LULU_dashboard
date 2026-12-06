@@ -1,4 +1,5 @@
 
+import re
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -30,6 +31,8 @@ st.markdown(
 )
 
 def outcome_card(note_text):
+    note_text = re.sub(r"^\*\*Business outcome idea:\*\*\s*", "", str(note_text))
+    note_text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", note_text)
     st.markdown(f"""<div class="outcome-card">📌 <strong>Business outcome idea:</strong> {note_text}</div>""", unsafe_allow_html=True)
 
 BASE_DIR = Path(__file__).parent
